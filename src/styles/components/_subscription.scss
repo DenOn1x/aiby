@@ -1,0 +1,414 @@
+.subscription {
+  position: relative;
+  width: 100%;
+  max-width: 390px; // iPhone 13
+  margin: 0 auto;
+  min-height: 100vh;
+  box-sizing: border-box;
+
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) calc(env(safe-area-inset-right, 0px) + 24px) calc(env(safe-area-inset-bottom, 0px) + 24px) calc(env(safe-area-inset-left, 0px) + 24px);
+
+  color: $color-white;
+  background-color: $color-black;
+  overflow: hidden;
+
+  &--hidden {
+    display: none;
+  }
+
+}
+
+.subscription {
+  &__background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+
+    &-picture,
+    &-image {
+      position: absolute;
+      inset: -24px -24px auto;
+      width: calc(100% + 48px);
+      height: auto;
+    }
+  }
+
+  &-image {
+    display: block;
+    object-fit: cover;
+  }
+
+  &__close {
+    position: absolute;
+    top: calc(env(safe-area-inset-top, 0px) + 24px);
+    left: calc(env(safe-area-inset-left, 0px) + 24px);
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+
+    svg {
+      opacity: .4;
+      width: 12px;
+      height: 12px;
+    }
+  }
+
+  &__content {
+    position: relative;
+    z-index: 1;
+
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  &__title {
+    font-weight: 900;
+    font-size: 42px;
+    line-height: 1.2;
+    text-align: center;
+    text-shadow: 0 10px 32px rgba(0, 0, 0, 0.9);
+    margin: auto 0 24px;
+  }
+
+  &__features {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 34px;
+  }
+
+  &__feature {
+    position: relative;
+    flex: 1 1 0;
+    border-radius: 16px;
+    overflow: hidden;
+
+    &-image {
+      width: 100%;
+
+      picture,
+      img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: cover;
+      }
+    }
+
+    &-text {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 12px;
+      margin: 0;
+
+      font-size: 12px;
+      line-height: 1.25;
+      font-weight: 400;
+      color: #fff;
+    }
+
+  }
+
+  &__options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  &__option {
+    position: relative;
+    padding: 12px 24px;
+    width: 100%;
+    border-radius: 100px;
+    border: 1px solid transparent;
+    background: #25212F;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+
+    &:before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 58px;
+      pointer-events: none;
+
+      background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjcxIiBoZWlnaHQ9IjI5IiB2aWV3Qm94PSIwIDAgMjcxIDI5IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cGF0aCBkPSJNMCAwLjVDNy43MzI1NSAwLjUgMTI4LjIwMiAwLjUgMTM1LjQwOSAwLjVDMTgxLjIyNSAwLjUgMjE2LjQyMiAwLjUgMjQxIDAuNSIgc3Ryb2tlPSJ1cmwoI3BhaW50MF9saW5lYXJfNTZfMTA1KSIvPgo8cGF0aCBkPSJNMjcwIDI5LjAwMDJDMjcwIDE0LjcyMTUgMjU4IDEuNSAyNDEgMC41IiBzdHJva2U9InVybCgjcGFpbnQxX2xpbmVhcl81Nl8xMDUpIi8+CjxkZWZzPgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MF9saW5lYXJfNTZfMTA1IiB4MT0iLTEuMDQyOTdlLTA1IiB5MT0iMS4zNzQzOWUrMTEiIHgyPSI4Ni4zMjU3IiB5Mj0iMS4zNzQzOWUrMTEiIGdyYWRpZW50VW5pdHM9InVzZXJTcGFjZU9uVXNlIj4KPHN0b3Agc3RvcC1jb2xvcj0iI0ZEOTRGNCIgc3RvcC1vcGFjaXR5PSIwIi8+CjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZEOTRGNCIvPgo8L2xpbmVhckdyYWRpZW50Pgo8bGluZWFyR3JhZGllbnQgaWQ9InBhaW50MV9saW5lYXJfNTZfMTA1IiB4MT0iMjMwLjIwNCIgeTE9IjEzLjg5ODEiIHgyPSIyNTYiIHkyPSI0MS44OTgxIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CjxzdG9wIHN0b3AtY29sb3I9IiMwMUI0RkYiLz4KPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMDFCNEZGIiBzdG9wLW9wYWNpdHk9IjAuMDEiLz4KPC9saW5lYXJHcmFkaWVudD4KPC9kZWZzPgo8L3N2Zz4K);
+      background-repeat: no-repeat;
+      background-position: right top;
+      background-size: contain;
+      max-width: 80%;
+      margin-left: auto;
+    }
+
+    &--active {
+      border: 1px solid #fff;
+      background: #55535B;
+
+      .subscription__badge {
+        background: #fff;
+        color: #000;
+        box-shadow: 0 1px 6px 0 #0000007E;
+      }
+
+      &:before {
+        display: none;
+      }
+    }
+
+    &.subscription__weekly--bordered {
+      &:before {
+        display: none;
+      }
+    }
+
+    &-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    &-left {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &-right {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    &-title {
+      font-size: 16px;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #fff;
+    }
+
+    &-price {
+      font-size: 16px;
+      font-weight: 400;
+      text-align: left;
+      color: rgba(255, 255, 255, 0.7);
+
+      &-small {
+        font-size: 16px;
+        font-weight: 400;
+        text-align: left;
+        color: rgba(255, 255, 255, 0.7);
+      }
+    }
+
+
+  }
+
+
+  &__badge {
+    position: absolute;
+    top: -22px;
+    right: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    min-height: 20px;
+    padding: 0 16px;
+    border-radius: 100px;
+
+    font-family: 'Roboto', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+    z-index: 2;
+
+    color: #fff;
+    border: 2px solid transparent;
+
+    background: linear-gradient(270deg, #0080ff 0%, #752af7 53.01%, #ff60e9 100%) padding-box,
+    linear-gradient(270deg, #00B5FF 0%, #632AF7 53.01%, #FF96F4 100%) border-box;
+  }
+
+  &__continue {
+    width: 100%;
+    min-height: 58px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 100px;
+
+    font-size: 20px;
+    font-weight: 600;
+    text-align: center;
+    color: #070B33;
+    background: $color-white;
+    margin-top: 16px;
+  }
+
+  &__footer {
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 5px 20px;
+    margin-top: 34px;
+
+    &-link {
+      font-size: 13px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.3);
+
+      position: relative;
+
+      &:before {
+        content: '';
+        width: 100%;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.3);
+        position: absolute;
+
+        bottom: -2px;
+        left: 0;
+      }
+
+      &:hover {
+        text-decoration: none;
+      }
+    }
+  }
+}
+
+html[data-lang="de"],
+html[data-lang="fr"],
+html[data-lang="pt"] {
+  .subscription__title {
+    font-size: 36px;
+    line-height: 1.15;
+  }
+
+  .subscription__feature-text {
+    font-size: 11px;
+  }
+
+  .subscription__option-title {
+    font-size: 14px;
+  }
+
+  .subscription__option-price,
+  .subscription__option-price-small {
+    font-size: 14px;
+  }
+
+  .subscription__footer-link {
+    font-size: 10px;
+  }
+}
+
+html[data-lang="ru"],
+html[data-lang="es"],
+html[data-lang="it"] {
+  .subscription__title {
+    font-size: 38px;
+    line-height: 1.15;
+  }
+
+  .subscription__option-title {
+    font-size: 14px;
+  }
+
+  .subscription__feature-text {
+    font-size: 8px;
+  }
+
+  .subscription__option-price,
+  .subscription__option-price-small {
+    font-size: 14px;
+  }
+
+  .subscription__footer-link {
+    font-size: 8px;
+  }
+}
+
+/* iPhone SE / 8  */
+@media (max-height: $h-iphone-se-8) {
+  .subscription {
+    padding-top: calc(env(safe-area-inset-top, 0px) + 16px);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+  }
+
+  .subscription__title {
+    font-size: 32px;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .subscription__features {
+    margin-bottom: 20px;
+  }
+
+  .subscription__feature-text {
+    font-size: 11px;
+  }
+
+  .subscription__option {
+    padding: 10px 18px;
+  }
+
+  .subscription__option-title,
+  .subscription__option-price,
+  .subscription__option-price-small {
+    font-size: 14px;
+  }
+
+  .subscription__continue {
+    min-height: 50px;
+    font-size: 18px;
+    margin-top: 12px;
+  }
+
+  .subscription__footer {
+    margin-top: 20px;
+  }
+
+  .subscription__background-picture,
+  .subscription__background-image {
+    inset: -8px -24px auto;
+  }
+}
+
+/* iPhone 8+ */
+@media (min-height: ($h-iphone-se-8 + 1)) and (max-height: $h-iphone-8plus) {
+  .subscription__title {
+    font-size: 36px;
+    margin-bottom: 20px;
+  }
+
+  .subscription__background-picture,
+  .subscription__background-image {
+    inset: -14px -24px auto;
+  }
+}
+
+/* iPhone X / 11 Pro  */
+@media (min-height: $h-iphone-x) and (max-height: ($h-iphone-12 - 1)) {
+  .subscription__title {
+    font-size: 40px;
+  }
+}
+
+
